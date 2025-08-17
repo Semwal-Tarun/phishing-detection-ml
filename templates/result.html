@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Result - Phishing URL Detector{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Back Button -->
+            <div class="mb-4">
+                <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Analyze Another URL
+                </a>
+            </div>
+
+            {% if error %}
+            <!-- Error Card -->
+            <div class="card border-danger">
+                <div class="card-body text-center">
+                    <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                    <h3 class="text-danger">Error</h3>
+                    <p class="text-muted">{{ error }}</p>
+                </div>
+            </div>
+            {% else %}
+            <!-- Result Card -->
+            <div class="card border-0 shadow-lg">
+                <div class="card-header {% if prediction == 'Legitimate' %}bg-success{% else %}bg-danger{% endif %} text-white">
+                    <h4 class="mb-0">
+                        {% if prediction == 'Legitimate' %}
+                            <i class="fas fa-check-circle me-2"></i>
+                            URL is Legitimate
+                        {% else %}
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Potential Phishing Detected
+                        {% endif %}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- URL Info -->
+                    <div class="mb-4">
+                        <h6 class="text-muted">Analyzed URL:</h6>
+                        <div class="url-display p-3 bg-light rounded">
+                            <code>{{ url }}</code>
+                        </div>
+                    </div>
+
+                    <!-- Confidence Score -->
+                    <div class="mb-4">
+                        <h6 class="text-muted">Confidence Score:</h6>
+                        <div class="d-flex align-items-center">
+                            <div class="progress flex-grow-1 me-3" style="height: 25px;">
+                                <div class="progress-bar {% if prediction == 'Legitimate' %}bg-success{% else %}bg-danger{% endif %}" 
+                                     role="progressbar" 
+                                     style="width: {{ confidence|default(0)|int }}%">
+                                     {{ "%.2f"|format(confidence|default(0)) }}%
+                                </div>
+                            </div>
+                            <span class="badge {% if prediction == 'Legitimate' %}bg-success{% else %}bg-danger{% endif %}">
+                                {{ risk_level }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Existence warning/note -->
+                    {% if existence_note %}
+                    <div class="alert alert-warning mt-3">
+                        {{ existence_note }}
+                    </div>
+                    {% endif %}
+
+                    <!-- Recommendation -->
+                    <div class="alert {% if prediction == 'Legitimate' %}alert-success{% else %}alert-danger{% endif %}" role="alert">
+                        <h6 class="alert-heading">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Recommendation:
+                        </h6>
+                        {% if prediction == 'Legitimate' %}
+                            This URL appears to be legitimate and safe to visit. However, always exercise caution when entering personal information online.
+                        {% else %}
+                            <strong>Warning:</strong> This URL shows characteristics of a phishing website. Avoid entering personal information, passwords, or financial details. Consider reporting this URL to your IT security team.
+                        {% endif %}
+                    </div>
+
+                    <!-- Technical Details -->
+                    <div class="mt-4">
+                        <button class="btn btn-outline-info" type="button" data-bs-toggle="collapse" data-bs-target="#technicalDetails">
+                            <i class="fas fa-cog me-2"></i>
+                            Show Technical Details
+                        </button>
+                        
+                        <div class="collapse mt-3" id="technicalDetails">
+                            <div class="card card-body bg-light">
+                                <h6>Extracted Features:</h6>
+                                <div class="row">
+                                    {% for key, value in features.items() %}
+                                    <div class="col-md-6 mb-2">
+                                        <small class="text-muted">{{ key }}:</small>
+                                        <span class="ms-2">
+                                            {% if value is number %}
+                                                {{ "%.3f"|format(value) }}
+                                            {% else %}
+                                                {{ value }}
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                <hr>
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>
+                                    Analysis completed at: {{ timestamp }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Additional Actions -->
+            <div class="mt-4 text-center">
+                <a href="{{ url_for('home') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-search me-2"></i>
+                    Analyze Another URL
+                </a>
+                <a href="{{ url_for('about') }}" class="btn btn-outline-info btn-lg ms-2">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

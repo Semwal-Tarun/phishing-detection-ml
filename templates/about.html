@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}About - Phishing URL Detector{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="text-center mb-5">
+                <h1 class="display-4">About Phishing URL Detector</h1>
+                <p class="lead text-muted">Advanced machine learning for cybersecurity protection</p>
+            </div>
+
+            <div class="card shadow-lg border-0 mb-5">
+                <div class="card-body p-5">
+                    <h3><i class="fas fa-shield-alt text-primary me-2"></i>What is Phishing?</h3>
+                    <p>
+                        Phishing is a cybersecurity attack where malicious actors create fake websites that mimic 
+                        legitimate ones to steal sensitive information like passwords, credit card numbers, and 
+                        personal data. These attacks have become increasingly sophisticated and pose a major 
+                        threat to online security.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card shadow-lg border-0 mb-5">
+                <div class="card-body p-5">
+                    <h3><i class="fas fa-brain text-success me-2"></i>Our Machine Learning Approach</h3>
+                    <p>
+                        Our phishing detection system uses a Random Forest classifier trained on the 
+                        PhiUSIIL Phishing URL Dataset, which contains over 235,000 URLs with comprehensive 
+                        feature extraction. The model analyzes multiple characteristics of URLs to make 
+                        accurate predictions.
+                    </p>
+                    
+                    <h5 class="mt-4">Key Features Analyzed:</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>URL Length</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Domain Characteristics</li>
+                                <li><i class="fas fa-check text-success me-2"></i>SSL/HTTPS Usage</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Subdomain Count</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Special Characters</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Path Length</li>
+                                <li><i class="fas fa-check text-success me-2"></i>TLD Legitimacy</li>
+                                <li><i class="fas fa-check text-success me-2"></i>IP Address Usage</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-lg border-0 mb-5">
+                <div class="card-body p-5">
+                    <h3><i class="fas fa-chart-line text-info me-2"></i>Model Performance</h3>
+                    <div class="row text-center">
+                        <div class="col-md-3 mb-3">
+                            <h4 class="text-primary">95.31%</h4>
+                            <p class="text-muted">Overall Accuracy</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <h4 class="text-success">98%</h4>
+                            <p class="text-muted">Precision (Phishing)</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <h4 class="text-warning">91%</h4>
+                            <p class="text-muted">Recall (Phishing)</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <h4 class="text-info">235K+</h4>
+                            <p class="text-muted">Training URLs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-warning" role="alert">
+                <h5 class="alert-heading">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Important Disclaimer
+                </h5>
+                <p class="mb-0">
+                    While our model achieves high accuracy, no automated system is 100% perfect. 
+                    Always exercise caution when browsing the internet and avoid entering sensitive 
+                    information on suspicious websites. Use this tool as one layer of your cybersecurity defense.
+                </p>
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="{{ url_for('home') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-search me-2"></i>
+                    Try the Detector
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
